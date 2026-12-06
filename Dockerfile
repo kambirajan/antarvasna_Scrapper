@@ -31,6 +31,9 @@ RUN playwright install chromium
 
 COPY . .
 
+# Create the static folder and collect static files
+RUN mkdir -p /app/static && python manage.py collectstatic --noinput
+
 EXPOSE 8002
 
-CMD ["gunicorn", "app.wsgi:application", "--bind", "0.0.0.0:8002"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn app.wsgi:application --bind 0.0.0.0:8002"]
